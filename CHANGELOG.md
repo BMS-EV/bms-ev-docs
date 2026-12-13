@@ -4,6 +4,12 @@ All notable changes to BMS-EV documentation and public data are documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and BMS-EV controller firmware versions follow [Semantic Versioning](https://semver.org/).
 
+## 2026-12-13 - matrix extended to 100 battery/BMS profiles
+
+- 30 battery/BMS profiles added to BMS-EV firmware on 2026-12-12 (Fisker Ocean, Fiat 500e, Renault Kangoo E-Tech and Megane E-Tech, VW e-Up / Skoda Citigo-e / SEAT Mii, Stellantis eCMP v2 / STLA Medium and Pro One, Volvo EX30 / Geely SEA, BYD Battery-Box Premium, Akasol, DIY Daly / ENNOID / CellPower / Thunderstruck and others) are now in the compatibility matrix.
+- Each new profile is paired with the standard 54 inverter variants: 3,768 + 30 x 54 = **5,388 combinations**; profiles: 85 OEM EV/PHEV + 8 DIY aftermarket-BMS + 7 OEM stationary = **100**.
+- New rows: `verification_type = engineering_validated`; `status = in_catalog` where shop product pages exist (Fiat 500e, Fisker Ocean, Renault Kangoo E-Tech, VW e-Up), otherwise `on_request`. Low-voltage (48 V class) batteries carry a DC-window note.
+
 ## Public API (docs.bms-ev.com/data/) — canonical dataset
 
 - **[batteries.json](https://docs.bms-ev.com/data/batteries.json)** — 73 EV battery pack variants

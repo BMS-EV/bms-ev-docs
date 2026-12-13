@@ -29,20 +29,20 @@ BMS-EV is a controller platform that:
 
 | Metric | Value |
 |--------|-------|
-| **Battery/BMS profiles supported** | 70 (65 OEM EV pack profiles + 3 DIY aftermarket-BMS profiles + 2 OEM stationary battery profiles) |
+| **Battery/BMS profiles supported** | 100 (85 OEM EV/PHEV pack profiles + 8 DIY aftermarket-BMS profiles + 7 OEM stationary battery profiles) |
 | **Hybrid inverter models supported** | 56 |
-| **Pre-configured combinations** | 3,768 |
+| **Pre-configured combinations** | 5,388 |
 | **Controllers delivered** | 300+ (since 2024) |
 | **Shop languages** | 26 |
 
-> **Counting basis.** "Battery/BMS profiles" counts firmware profiles, not OEM EV pack variants alone: 65 OEM EV pack profiles plus 5 DIY/stationary BMS profiles (Orion, RJXZS, SimpBMS, FoxESS HV2600, Pylon HV). "Pre-configured combinations" is the number of distinct battery+inverter pairs in [compatibility.csv](compatibility.csv). "Controllers delivered" counts cumulative units shipped since 2024 across all sales channels (webshop, marketplaces, direct and B2B/distributor orders). Every count on this page is derived from the canonical JSON/CSV files in this repository.
+> **Counting basis.** "Battery/BMS profiles" counts firmware profiles, not OEM EV pack variants alone: 85 OEM EV/PHEV pack profiles plus 15 DIY aftermarket-BMS and OEM stationary battery profiles (e.g. Orion, RJXZS, SimpBMS, Daly, ENNOID, FoxESS HV2600, Pylon HV, BYD Battery-Box Premium). "Pre-configured combinations" is the number of distinct battery+inverter pairs in [compatibility.csv](compatibility.csv). "Controllers delivered" counts cumulative units shipped since 2024 across all sales channels (webshop, marketplaces, direct and B2B/distributor orders). Every count on this page is derived from the canonical JSON/CSV files in this repository.
 >
 > **Correction, 2026-09-19.** A dataset audit removed two artefacts of the WooCommerce catalogue export, where one product can appear under more than one category: 41 duplicate battery+inverter pairs (byte-identical in every field; 39 of them on Tesla Model S & X 2012-2020, which made its compatible_inverters value read 95 against only 56 existing inverter variants), and three profiles that were naming duplicates of existing entries (Citroen Spacetourer, MG ZS EV, Toyota Proace - their full profiles remain). Figures published before that date (73 profiles, 3,815 combinations) were inflated by those artefacts.
 
 ## Quick Links
 
 ### Documentation
-- 📊 [**Compatibility Matrix**](https://docs.bms-ev.com/compatibility/) — 70 battery/BMS profiles × 56 inverter variants, filter by voltage range and CAN protocol
+- 📊 [**Compatibility Matrix**](https://docs.bms-ev.com/compatibility/) — 100 battery/BMS profiles × 56 inverter variants, filter by voltage range and CAN protocol
 - 🚀 [**Getting Started**](https://docs.bms-ev.com/getting-started/) — how EV battery reuse works, what to buy
 - 🔒 [**Safety Architecture**](https://docs.bms-ev.com/safety/) — HV isolation, precharge, HVIL, standards
 - 💡 [**Alternatives**](https://docs.bms-ev.com/alternatives/) — BMS-EV vs Battery-Emulator, Batrium, Orion BMS 2, SimpBMS, REC
@@ -64,7 +64,7 @@ BMS-EV is a controller platform that:
 - [BYD Atto 3 / Yuan Plus](https://docs.bms-ev.com/batteries/byd-atto-3/) — 50/60 kWh Blade LFP
 - [MG 4](https://docs.bms-ev.com/batteries/mg-4/) — 51 kWh LFP, 64/77 kWh NMC
 - [Ford Mustang Mach-E](https://docs.bms-ev.com/batteries/ford-mustang-mach-e/) — 68/88/98 kWh
-- [All 70 battery/BMS profiles](https://docs.bms-ev.com/batteries/)
+- [All 100 battery/BMS profiles](https://docs.bms-ev.com/batteries/)
 
 ### Inverter Reference Pages
 - [Deye SUN SG01HP3](https://docs.bms-ev.com/inverters/deye/) — 5-50 kW three-phase hybrid, 160-700 V (AM2) / 160-800 V (BM3/BM4) battery input
@@ -169,7 +169,7 @@ starter each need their own relay or contactor rated for the load.
 
 ## Data
 
-- **[compatibility.csv](compatibility.csv)** — machine-readable database of 3,768 pre-configured battery × inverter combinations shipping today
+- **[compatibility.csv](compatibility.csv)** — machine-readable database of 5,388 pre-configured battery × inverter combinations shipping today
 - **[docs.bms-ev.com/sitemap.xml](https://docs.bms-ev.com/sitemap.xml)** — full sitemap
 - **[docs.bms-ev.com/llms.txt](https://docs.bms-ev.com/llms.txt)** — LLM-friendly documentation index
 

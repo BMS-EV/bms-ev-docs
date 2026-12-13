@@ -1,15 +1,15 @@
 {
   "meta": {
-    "generated": "2026-09-19",
-    "source": "https://bms-ev.com/ WooCommerce product catalog",
+    "generated": "2026-12-13",
+    "source": "https://bms-ev.com/ WooCommerce product catalog + BMS-EV firmware battery profiles",
     "total_inverters": 56,
-    "total_combinations": 3768,
+    "total_combinations": 5388,
     "canonical_url_docs": "https://docs.bms-ev.com/",
     "canonical_url_shop": "https://bms-ev.com/",
     "canonical_url_github": "https://github.com/BMS-EV/",
-    "total_battery_profiles": 70,
-    "oem_ev_pack_profiles": 65,
-    "note": "total_battery_profiles counts battery/BMS profiles, not OEM EV pack variants alone: 68 OEM EV pack profiles plus 5 DIY/stationary BMS profiles. compatible_inverters is derived from compatibility.csv after deduplication.",
+    "total_battery_profiles": 100,
+    "oem_ev_pack_profiles": 85,
+    "note": "total_battery_profiles (100) is the canonical count: 85 OEM EV/PHEV pack profiles + 8 DIY aftermarket-BMS profiles + 7 OEM stationary battery profiles. All 100 profiles have per-inverter pairings in compatibility.csv (56 inverter variants, 5 388 pairings). The 30 profiles added on 2026-12-12 joined the matrix on 2026-12-13 (catalog_status in_shop = shop product pages exist; on_request = order via contact form). catalog_records_before_deduplication (73) is historical only.",
     "removed_duplicate_profiles": [
       "Citroen Spacetourer EV (50 kWh) (Stellantis e-CMP)",
       "MG ZS EV (44/72 kWh)",
@@ -17,27 +17,34 @@
     ],
     "removed_duplicate_note": "Three naming duplicates from the catalogue import were removed on 2026-09-19. Their full-profile equivalents remain: \"Citroen e-SpaceTourer / e-Jumpy (50/75 kWh) (Stellantis e-CMP)\", \"MG MG ZS EV (44/72 kWh)\" and \"Toyota Proace Electric (50/75 kWh) (Stellantis e-CMP)\".",
     "profile_type_counts": {
-      "oem_ev_pack": 65,
-      "diy_aftermarket_bms": 3,
-      "oem_stationary_battery": 2
+      "oem_ev_pack": 85,
+      "diy_aftermarket_bms": 8,
+      "oem_stationary_battery": 7
     },
     "profile_type_note": "oem_ev_pack = a whole OEM EV traction pack read over CAN. diy_aftermarket_bms = a user-built pack whose aftermarket BMS (Orion, RJXZS, SimpBMS) the firmware reads. oem_stationary_battery = a commercial stationary battery product (FoxESS HV2600/ECS4100, Pylontech HV / Dyness Tower) the firmware reads. All three are read-side profiles; the HV/LV distinction in Battery-Emulator applies to the inverter-side protocol, not to these.",
-    "aftermarket_bms_profiles": 3,
-    "oem_stationary_battery_profiles": 2,
+    "aftermarket_bms_profiles": 8,
+    "oem_stationary_battery_profiles": 7,
     "catalog_records_before_deduplication": 73,
     "canonical_count_field": "total_battery_profiles",
-    "counting_note": "total_battery_profiles (70) is the canonical count: 65 OEM EV pack profiles + 3 aftermarket-BMS profiles + 2 OEM stationary battery profiles. catalog_records_before_deduplication (73) is the pre-2026-09-19 catalogue figure, retained for provenance only - it counted three naming duplicates that have since been removed. Do not use it as a live count."
+    "counting_note": "total_battery_profiles (100) is the canonical count: 85 OEM EV/PHEV pack profiles + 8 DIY aftermarket-BMS profiles + 7 OEM stationary battery profiles. All 100 profiles have per-inverter pairings in compatibility.csv (56 inverter variants, 5 388 pairings). The 30 profiles added on 2026-12-12 joined the matrix on 2026-12-13 (catalog_status in_shop = shop product pages exist; on_request = order via contact form). catalog_records_before_deduplication (73) is historical only.",
+    "profiles_in_compatibility_matrix": 100,
+    "profiles_added_2026_12": 30
   },
   "batteries": [
     {
-      "name": "Audi e-tron GT 93 kWh",
-      "brand": "Audi",
+      "name": "Akasol AKM / AKS modules (buses, trucks)",
+      "brand": "Akasol",
       "compatible_inverters": 54,
-      "profile_type": "oem_ev_pack"
+      "firmware_profile_name": "AKASOL",
+      "profile_type": "oem_ev_pack",
+      "catalog_status": "on_request",
+      "source": "BMS-EV firmware AKASOL-BATTERY.h",
+      "added": "2026-12-12",
+      "matrix_added": "2026-12-13"
     },
     {
-      "name": "BMW PHEV (330e/530e etc) (12/24 kWh)",
-      "brand": "BMW",
+      "name": "Audi e-tron GT 93 kWh",
+      "brand": "Audi",
       "compatible_inverters": 54,
       "profile_type": "oem_ev_pack"
     },
@@ -60,6 +67,12 @@
       "profile_type": "oem_ev_pack"
     },
     {
+      "name": "BMW PHEV (330e/530e etc) (12/24 kWh)",
+      "brand": "BMW",
+      "compatible_inverters": 54,
+      "profile_type": "oem_ev_pack"
+    },
+    {
       "name": "BYD Atto 3 / Yuan Plus (49.92/60.48 kWh)",
       "brand": "BYD",
       "compatible_inverters": 54,
@@ -69,6 +82,17 @@
       "construction": "cell-to-pack (CTP) structural, LFP Blade prismatic long-cell",
       "energy_basis_note": "BYD publishes one figure per pack with no gross/net qualifier. The figures are nameplate: cell count x 3.2 V x 150 Ah. Usable energy is undisclosed; third-party estimates disagree.",
       "profile_type": "oem_ev_pack"
+    },
+    {
+      "name": "BYD Battery-Box Premium",
+      "brand": "BYD",
+      "compatible_inverters": 54,
+      "firmware_profile_name": "BYD Battery-Box Premium",
+      "profile_type": "oem_stationary_battery",
+      "catalog_status": "on_request",
+      "source": "BMS-EV firmware BYD-BATTERY-BOX-BATTERY.h",
+      "added": "2026-12-12",
+      "matrix_added": "2026-12-13"
     },
     {
       "name": "BYD Dolphin mini / BYD E3 (38 kWh)",
@@ -149,6 +173,67 @@
       "profile_type": "oem_ev_pack"
     },
     {
+      "name": "Dacia Spring (27 kWh)",
+      "brand": "Dacia",
+      "compatible_inverters": 54,
+      "profile_type": "oem_ev_pack"
+    },
+    {
+      "name": "DIY - CellPower BMS",
+      "brand": "DIY",
+      "compatible_inverters": 54,
+      "firmware_profile_name": "Cellpower BMS",
+      "profile_type": "diy_aftermarket_bms",
+      "catalog_status": "on_request",
+      "source": "BMS-EV firmware CELLPOWER-BMS.h",
+      "added": "2026-12-12",
+      "matrix_added": "2026-12-13"
+    },
+    {
+      "name": "DIY - Daly BMS (RS485)",
+      "brand": "DIY",
+      "compatible_inverters": 54,
+      "firmware_profile_name": "DALY RS485",
+      "profile_type": "diy_aftermarket_bms",
+      "catalog_status": "on_request",
+      "source": "BMS-EV firmware DALY-BMS.h",
+      "added": "2026-12-12",
+      "matrix_added": "2026-12-13"
+    },
+    {
+      "name": "DIY - ENNOID BMS (via VESC)",
+      "brand": "DIY",
+      "compatible_inverters": 54,
+      "firmware_profile_name": "ENNOID BMS via VESC, DIY battery",
+      "profile_type": "diy_aftermarket_bms",
+      "catalog_status": "on_request",
+      "source": "BMS-EV firmware ENNOID-BMS.h",
+      "added": "2026-12-12",
+      "matrix_added": "2026-12-13"
+    },
+    {
+      "name": "DIY - Tesla Model S/X cell modules via UART (v2)",
+      "brand": "DIY",
+      "compatible_inverters": 54,
+      "firmware_profile_name": "Tesla Model S/X Module v2 (UART)",
+      "profile_type": "diy_aftermarket_bms",
+      "catalog_status": "on_request",
+      "source": "BMS-EV firmware TESLA-MODULE-V2-BATTERY.h",
+      "added": "2026-12-12",
+      "matrix_added": "2026-12-13"
+    },
+    {
+      "name": "DIY - Thunderstruck BMS",
+      "brand": "DIY",
+      "compatible_inverters": 54,
+      "firmware_profile_name": "Thunderstruck BMS",
+      "profile_type": "diy_aftermarket_bms",
+      "catalog_status": "on_request",
+      "source": "BMS-EV firmware THUNDERSTRUCK-BMS.h",
+      "added": "2026-12-12",
+      "matrix_added": "2026-12-13"
+    },
+    {
       "name": "DIY HV Orion BMS",
       "brand": "DIY",
       "compatible_inverters": 54,
@@ -182,35 +267,15 @@
       "profile_type": "diy_aftermarket_bms"
     },
     {
-      "name": "FoxESS HV2600 / ECS4100 (HV stack, 80–467 V)",
-      "brand": "FoxESS",
+      "name": "Fiat 500e (2020+)",
+      "brand": "Fiat",
       "compatible_inverters": 54,
-      "firmware_profile_name": "FoxESS HV2600/ECS4100 OEM battery",
-      "profile_kind": "oem_stationary_battery_read",
-      "voltage_class": "HV",
-      "voltage_range_v": "80.0-467.2 (1-8 modules in series; 16 LFP cells per module)",
-      "stack_table": "1 module HS2.6 40.0-58.4 V (invalid for most HV inverters); 2 modules HS5.2 80.0-116.8 V; 4 modules HS10.4 160.0-233.6 V; 8 modules HS20.8 320.0-467.2 V",
-      "note": "High-voltage stationary LFP stack, not a 48 V product and not a DIY build. A single HV2600 module is ~48 V nominal, which is where the earlier \"LV\" label came from, but the product is an HV stack module.",
-      "source": "BMS-EV firmware FOXESS-BATTERY.cpp stack table; FoxESS HV2600 datasheet",
-      "profile_type": "oem_stationary_battery"
-    },
-    {
-      "name": "Pylontech HV / Dyness Tower compatible (HV)",
-      "brand": "Pylontech",
-      "compatible_inverters": 54,
-      "firmware_profile_name": "Pylon /Dyness compatible battery",
-      "profile_kind": "oem_stationary_battery_read",
-      "voltage_class": "HV",
-      "voltage_range_v": "no single range - generic protocol. Documented examples: SWA-204.8V50 180-228 V; SWA-307.2V503 270-340 V; SWA-409.6V50; Dyness Tower T7/T10/T14; Pylontech Force H3",
-      "note": "Pylontech HIGH-VOLTAGE range (Force H2/H3, SC/SWA series) and Dyness Tower. NOT the 48 V US2000/US3000/UP5000 line - those use a different protocol. In Battery-Emulator the HV/LV split lives on the inverter side (InverterProtocolType::Pylon vs PylonLv), not on the battery side.",
-      "source": "Battery-Emulator wiki \"Pylon HV\"; BMS-EV firmware PYLON-BATTERY.h",
-      "profile_type": "oem_stationary_battery"
-    },
-    {
-      "name": "Dacia Spring (27 kWh)",
-      "brand": "Dacia",
-      "compatible_inverters": 54,
-      "profile_type": "oem_ev_pack"
+      "firmware_profile_name": "Fiat 500e 2020+ 200/400km",
+      "profile_type": "oem_ev_pack",
+      "catalog_status": "in_shop",
+      "source": "BMS-EV firmware FIAT-500E-BATTERY.h",
+      "added": "2026-12-12",
+      "matrix_added": "2026-12-13"
     },
     {
       "name": "Fiat Fastback EV (2026-) (Stellantis CMP Smart Car)",
@@ -237,6 +302,17 @@
       "profile_type": "oem_ev_pack"
     },
     {
+      "name": "Fisker Ocean 106/113 kWh",
+      "brand": "Fisker",
+      "compatible_inverters": 54,
+      "firmware_profile_name": "Fisker Ocean 106/113kWh battery",
+      "profile_type": "oem_ev_pack",
+      "catalog_status": "in_shop",
+      "source": "BMS-EV firmware FISKER-OCEAN-BATTERY.h",
+      "added": "2026-12-12",
+      "matrix_added": "2026-12-13"
+    },
+    {
       "name": "Ford E-Transit (66/77 kWh)",
       "brand": "Ford",
       "compatible_inverters": 54,
@@ -249,10 +325,69 @@
       "profile_type": "oem_ev_pack"
     },
     {
+      "name": "FoxESS HV2600 / ECS4100 (HV stack, 80–467 V)",
+      "brand": "FoxESS",
+      "compatible_inverters": 54,
+      "firmware_profile_name": "FoxESS HV2600/ECS4100 OEM battery",
+      "profile_kind": "oem_stationary_battery_read",
+      "voltage_class": "HV",
+      "voltage_range_v": "80.0-467.2 (1-8 modules in series; 16 LFP cells per module)",
+      "stack_table": "1 module HS2.6 40.0-58.4 V (invalid for most HV inverters); 2 modules HS5.2 80.0-116.8 V; 4 modules HS10.4 160.0-233.6 V; 8 modules HS20.8 320.0-467.2 V",
+      "note": "High-voltage stationary LFP stack, not a 48 V product and not a DIY build. A single HV2600 module is ~48 V nominal, which is where the earlier \"LV\" label came from, but the product is an HV stack module.",
+      "source": "BMS-EV firmware FOXESS-BATTERY.cpp stack table; FoxESS HV2600 datasheet",
+      "profile_type": "oem_stationary_battery"
+    },
+    {
+      "name": "Geely Geometry C",
+      "brand": "Geely",
+      "compatible_inverters": 54,
+      "firmware_profile_name": "Geely Geometry C",
+      "profile_type": "oem_ev_pack",
+      "catalog_status": "on_request",
+      "source": "BMS-EV firmware GEELY-GEOMETRY-C-BATTERY.h",
+      "added": "2026-12-12",
+      "matrix_added": "2026-12-13"
+    },
+    {
+      "name": "Growatt HV ARK",
+      "brand": "Growatt",
+      "compatible_inverters": 54,
+      "firmware_profile_name": "Growatt HV ARK battery (battery-facing CAN)",
+      "profile_type": "oem_stationary_battery",
+      "catalog_status": "on_request",
+      "source": "BMS-EV firmware GROWATT-HV-ARK-BATTERY.h",
+      "added": "2026-12-12",
+      "voltage_class": "HV",
+      "matrix_added": "2026-12-13"
+    },
+    {
+      "name": "Growatt LV (GBLI series)",
+      "brand": "Growatt",
+      "compatible_inverters": 54,
+      "firmware_profile_name": "Growatt LV (GBLI-series) battery via CAN, 500kbit/s",
+      "profile_type": "oem_stationary_battery",
+      "catalog_status": "on_request",
+      "source": "BMS-EV firmware GROWATT-LV-BATTERY.h",
+      "added": "2026-12-12",
+      "voltage_class": "LV",
+      "matrix_added": "2026-12-13"
+    },
+    {
       "name": "Hyundai E‑GMP platform (58.2/72.6/77.4 kWh)",
       "brand": "Hyundai",
       "compatible_inverters": 52,
       "profile_type": "oem_ev_pack"
+    },
+    {
+      "name": "Hyundai Ioniq Electric 28 kWh",
+      "brand": "Hyundai",
+      "compatible_inverters": 54,
+      "firmware_profile_name": "Hyundai Ioniq Electric 28kWh",
+      "profile_type": "oem_ev_pack",
+      "catalog_status": "on_request",
+      "source": "BMS-EV firmware HYUNDAI-IONIQ-28-BATTERY.h",
+      "added": "2026-12-12",
+      "matrix_added": "2026-12-13"
     },
     {
       "name": "Hyundai Kona 39/64kWh (39/64 kWh)",
@@ -279,6 +414,23 @@
       "profile_type": "oem_ev_pack"
     },
     {
+      "name": "Kia / Hyundai 64 kWh CAN-FD (2022+)",
+      "brand": "Kia",
+      "compatible_inverters": 54,
+      "firmware_profile_name": "Kia 64kWh FD battery",
+      "profile_type": "oem_ev_pack",
+      "catalog_status": "on_request",
+      "source": "BMS-EV firmware KIA-64FD-BATTERY.h",
+      "added": "2026-12-12",
+      "matrix_added": "2026-12-13"
+    },
+    {
+      "name": "Kia e-Niro 39/64kWh (39/64 kWh)",
+      "brand": "Kia",
+      "compatible_inverters": 54,
+      "profile_type": "oem_ev_pack"
+    },
+    {
       "name": "Kia EV6",
       "brand": "Kia",
       "compatible_inverters": 52,
@@ -291,10 +443,26 @@
       "profile_type": "oem_ev_pack"
     },
     {
-      "name": "Kia e-Niro 39/64kWh (39/64 kWh)",
-      "brand": "Kia",
+      "name": "Maxus EV80 / LDV EV80",
+      "brand": "Maxus",
       "compatible_inverters": 54,
-      "profile_type": "oem_ev_pack"
+      "firmware_profile_name": "Maxus EV80 battery",
+      "profile_type": "oem_ev_pack",
+      "catalog_status": "on_request",
+      "source": "BMS-EV firmware MAXUS-EV80-BATTERY.h",
+      "added": "2026-12-12",
+      "matrix_added": "2026-12-13"
+    },
+    {
+      "name": "Mercedes-Benz B250e (W246)",
+      "brand": "Mercedes-Benz",
+      "compatible_inverters": 54,
+      "firmware_profile_name": "Mercedes B250E W246",
+      "profile_type": "oem_ev_pack",
+      "catalog_status": "on_request",
+      "source": "BMS-EV firmware MERCEDES-B250E-BATTERY.h",
+      "added": "2026-12-12",
+      "matrix_added": "2026-12-13"
     },
     {
       "name": "MG HS PHEV (16 kWh)",
@@ -345,6 +513,12 @@
       "profile_type": "oem_ev_pack"
     },
     {
+      "name": "Nissan e-NV200 (24/40 kWh)",
+      "brand": "Nissan",
+      "compatible_inverters": 54,
+      "profile_type": "oem_ev_pack"
+    },
+    {
       "name": "Nissan LEAF (24/30/40/62 kWh)",
       "brand": "Nissan",
       "compatible_inverters": 54,
@@ -352,12 +526,6 @@
     },
     {
       "name": "Nissan Sakura (20 kWh)",
-      "brand": "Nissan",
-      "compatible_inverters": 54,
-      "profile_type": "oem_ev_pack"
-    },
-    {
-      "name": "Nissan e-NV200 (24/40 kWh)",
       "brand": "Nissan",
       "compatible_inverters": 54,
       "profile_type": "oem_ev_pack"
@@ -381,13 +549,13 @@
       "profile_type": "oem_ev_pack"
     },
     {
-      "name": "Peugeot Ion (16 kWh)",
+      "name": "Peugeot e-208/e-2008 (2020-) (Stellantis e-CMP)",
       "brand": "Peugeot",
       "compatible_inverters": 54,
       "profile_type": "oem_ev_pack"
     },
     {
-      "name": "Peugeot e-208/e-2008 (2020-) (Stellantis e-CMP)",
+      "name": "Peugeot Ion (16 kWh)",
       "brand": "Peugeot",
       "compatible_inverters": 54,
       "profile_type": "oem_ev_pack"
@@ -405,6 +573,41 @@
       "profile_type": "oem_ev_pack"
     },
     {
+      "name": "Pylontech HV / Dyness Tower compatible (HV)",
+      "brand": "Pylontech",
+      "compatible_inverters": 54,
+      "firmware_profile_name": "Pylon /Dyness compatible battery",
+      "profile_kind": "oem_stationary_battery_read",
+      "voltage_class": "HV",
+      "voltage_range_v": "no single range - generic protocol. Documented examples: SWA-204.8V50 180-228 V; SWA-307.2V503 270-340 V; SWA-409.6V50; Dyness Tower T7/T10/T14; Pylontech Force H3",
+      "note": "Pylontech HIGH-VOLTAGE range (Force H2/H3, SC/SWA series) and Dyness Tower. NOT the 48 V US2000/US3000/UP5000 line - those use a different protocol. In Battery-Emulator the HV/LV split lives on the inverter side (InverterProtocolType::Pylon vs PylonLv), not on the battery side.",
+      "source": "Battery-Emulator wiki \"Pylon HV\"; BMS-EV firmware PYLON-BATTERY.h",
+      "profile_type": "oem_stationary_battery"
+    },
+    {
+      "name": "Range Rover / Range Rover Sport PHEV 13 kWh (L494/L405)",
+      "brand": "Land Rover",
+      "compatible_inverters": 54,
+      "firmware_profile_name": "Range Rover 13kWh PHEV battery (L494/L405)",
+      "profile_type": "oem_ev_pack",
+      "catalog_status": "on_request",
+      "source": "BMS-EV firmware RANGE-ROVER-PHEV-BATTERY.h",
+      "added": "2026-12-12",
+      "matrix_added": "2026-12-13"
+    },
+    {
+      "name": "RELiON LV",
+      "brand": "RELiON",
+      "compatible_inverters": 54,
+      "firmware_profile_name": "Relion LV via CAN",
+      "profile_type": "oem_stationary_battery",
+      "catalog_status": "on_request",
+      "source": "BMS-EV firmware RELION-LV-BATTERY.h",
+      "added": "2026-12-12",
+      "voltage_class": "LV",
+      "matrix_added": "2026-12-13"
+    },
+    {
       "name": "Renault Fluence ZE (22/36 kWh)",
       "brand": "Renault",
       "compatible_inverters": 54,
@@ -417,10 +620,32 @@
       "profile_type": "oem_ev_pack"
     },
     {
+      "name": "Renault Kangoo E-Tech 44 kWh (96s)",
+      "brand": "Renault",
+      "compatible_inverters": 54,
+      "firmware_profile_name": "Renault Kangoo E-Tech 44 kWh (CMF LBC, 96s)",
+      "profile_type": "oem_ev_pack",
+      "catalog_status": "in_shop",
+      "source": "BMS-EV firmware NISSAN-ARIYA-BATTERY.h",
+      "added": "2026-12-12",
+      "matrix_added": "2026-12-13"
+    },
+    {
       "name": "Renault K‑ZE (27 kWh)",
       "brand": "Renault",
       "compatible_inverters": 54,
       "profile_type": "oem_ev_pack"
+    },
+    {
+      "name": "Renault Megane E-Tech EV60 (60 kWh, 96s)",
+      "brand": "Renault",
+      "compatible_inverters": 54,
+      "firmware_profile_name": "Renault Megane E-Tech EV60 (CMF-EV LBC, 96s, 60 kWh)",
+      "profile_type": "oem_ev_pack",
+      "catalog_status": "on_request",
+      "source": "BMS-EV firmware NISSAN-ARIYA-BATTERY.h",
+      "added": "2026-12-12",
+      "matrix_added": "2026-12-13"
     },
     {
       "name": "Renault Twizy (6.1 kWh)",
@@ -447,6 +672,62 @@
       "profile_type": "oem_ev_pack"
     },
     {
+      "name": "Samsung SDI LV",
+      "brand": "Samsung SDI",
+      "compatible_inverters": 54,
+      "firmware_profile_name": "Samsung SDI LV Battery",
+      "profile_type": "oem_stationary_battery",
+      "catalog_status": "on_request",
+      "source": "BMS-EV firmware SAMSUNG-SDI-LV-BATTERY.h",
+      "added": "2026-12-12",
+      "voltage_class": "LV",
+      "matrix_added": "2026-12-13"
+    },
+    {
+      "name": "Sono Motors Sion 64 kWh LFP",
+      "brand": "Sono Motors",
+      "compatible_inverters": 54,
+      "firmware_profile_name": "Sono Motors Sion 64kWh LFP",
+      "profile_type": "oem_ev_pack",
+      "catalog_status": "on_request",
+      "source": "BMS-EV firmware SONO-BATTERY.h",
+      "added": "2026-12-12",
+      "matrix_added": "2026-12-13"
+    },
+    {
+      "name": "Stellantis eCMP v2 (102s) / STLA Medium (96s) (e.g. Peugeot e-3008, e-5008, Opel Grandland Electric)",
+      "brand": "Stellantis",
+      "compatible_inverters": 54,
+      "firmware_profile_name": "Stellantis ECMPv2 102S & STLA 96S",
+      "profile_type": "oem_ev_pack",
+      "catalog_status": "on_request",
+      "source": "BMS-EV firmware ECMP-BATTERY.h",
+      "added": "2026-12-12",
+      "matrix_added": "2026-12-13"
+    },
+    {
+      "name": "Stellantis FCA Small Wide 4x4 PHEV (Jeep Renegade 4xe, Jeep Compass 4xe, Alfa Romeo Tonale PHEV)",
+      "brand": "Stellantis",
+      "compatible_inverters": 54,
+      "firmware_profile_name": "Stellantis FCA Small Wide 4x4",
+      "profile_type": "oem_ev_pack",
+      "catalog_status": "on_request",
+      "source": "BMS-EV firmware STELLANTIS-SMALL-WIDE-4x4.h",
+      "added": "2026-12-12",
+      "matrix_added": "2026-12-13"
+    },
+    {
+      "name": "Stellantis Pro One 110 kWh (Fiat E-Ducato, Peugeot e-Boxer, Citroen e-Jumper, Opel Movano Electric, Ram ProMaster EV)",
+      "brand": "Stellantis",
+      "compatible_inverters": 54,
+      "firmware_profile_name": "Stellantis Pro One 110kWh (E-Ducato/ProMaster/Proace)",
+      "profile_type": "oem_ev_pack",
+      "catalog_status": "on_request",
+      "source": "BMS-EV firmware STELLANTIS-PRO-ONE-BATTERY.h",
+      "added": "2026-12-12",
+      "matrix_added": "2026-12-13"
+    },
+    {
       "name": "Tesla Model 3 & Y (all sizes) (All)",
       "brand": "Tesla",
       "compatible_inverters": 54,
@@ -465,10 +746,43 @@
       "profile_type": "oem_ev_pack"
     },
     {
+      "name": "Th!nk City",
+      "brand": "Think",
+      "compatible_inverters": 54,
+      "firmware_profile_name": "Think City",
+      "profile_type": "oem_ev_pack",
+      "catalog_status": "on_request",
+      "source": "BMS-EV firmware THINK-BATTERY.h",
+      "added": "2026-12-12",
+      "matrix_added": "2026-12-13"
+    },
+    {
       "name": "Toyota Proace Electric (50/75 kWh) (Stellantis e-CMP)",
       "brand": "Toyota",
       "compatible_inverters": 52,
       "profile_type": "oem_ev_pack"
+    },
+    {
+      "name": "Volkswagen e-Up / Skoda Citigo-e iV / SEAT Mii electric",
+      "brand": "Volkswagen",
+      "compatible_inverters": 54,
+      "firmware_profile_name": "VW e-Up / Citigo-e / Mii Electric via CAN",
+      "profile_type": "oem_ev_pack",
+      "catalog_status": "in_shop",
+      "source": "BMS-EV firmware VW-UP-BATTERY.h",
+      "added": "2026-12-12",
+      "matrix_added": "2026-12-13"
+    },
+    {
+      "name": "Volkswagen Group MQB Evo (2024+, CAN-FD)",
+      "brand": "Volkswagen",
+      "compatible_inverters": 54,
+      "firmware_profile_name": "VW Group MQB Evo 2024+ via CAN-FD",
+      "profile_type": "oem_ev_pack",
+      "catalog_status": "on_request",
+      "source": "BMS-EV firmware MEB-BATTERY.h",
+      "added": "2026-12-12",
+      "matrix_added": "2026-12-13"
     },
     {
       "name": "Volkswagen MEB Platform (48/55/61/82 kWh)",
@@ -481,6 +795,28 @@
       "brand": "Volvo",
       "compatible_inverters": 54,
       "profile_type": "oem_ev_pack"
+    },
+    {
+      "name": "Volvo EX30 / Zeekr / Polestar 4 / Smart #1 / #3 (Geely SEA platform)",
+      "brand": "Geely",
+      "compatible_inverters": 54,
+      "firmware_profile_name": "Volvo/Zeekr/Geely SEA battery",
+      "profile_type": "oem_ev_pack",
+      "catalog_status": "on_request",
+      "source": "BMS-EV firmware GEELY-SEA-BATTERY.h",
+      "added": "2026-12-12",
+      "matrix_added": "2026-12-13"
+    },
+    {
+      "name": "Volvo PHEV (SPA platform)",
+      "brand": "Volvo",
+      "compatible_inverters": 54,
+      "firmware_profile_name": "Volvo PHEV battery",
+      "profile_type": "oem_ev_pack",
+      "catalog_status": "on_request",
+      "source": "BMS-EV firmware VOLVO-SPA-HYBRID-BATTERY.h",
+      "added": "2026-12-12",
+      "matrix_added": "2026-12-13"
     },
     {
       "name": "Volvo XC40/C40 (69/78/82 kWh)",
