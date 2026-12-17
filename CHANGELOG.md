@@ -4,6 +4,11 @@ All notable changes to BMS-EV documentation and public data are documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and BMS-EV controller firmware versions follow [Semantic Versioning](https://semver.org/).
 
+## 2026-12-17 - Stellantis Pro One 110 kWh in the shop
+
+- Stellantis Pro One 110 kWh (MCA platform) now has shop product pages, one per inverter, as Fiat E-Ducato, Peugeot E-Boxer, Citroen e-Jumper, Opel/Vauxhall Movano Electric, Toyota Proace Max and Ram ProMaster EV.
+- Its 54 pairings change from `on_request` to `status = in_catalog`, `controller_available = yes` (still `engineering_validated`). Totals: in_catalog 4,038, on_request 1,350.
+
 ## 2026-12-13 - matrix extended to 100 battery/BMS profiles
 
 - 30 battery/BMS profiles added to BMS-EV firmware on 2026-12-12 (Fisker Ocean, Fiat 500e, Renault Kangoo E-Tech and Megane E-Tech, VW e-Up / Skoda Citigo-e / SEAT Mii, Stellantis eCMP v2 / STLA Medium and Pro One, Volvo EX30 / Geely SEA, BYD Battery-Box Premium, Akasol, DIY Daly / ENNOID / CellPower / Thunderstruck and others) are now in the compatibility matrix.
